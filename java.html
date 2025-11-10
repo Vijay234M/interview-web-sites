@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>☕Java Interview Hub</title>
+  <style>
+    /* ==== Global Styles ==== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* ==== Header ==== */
+    header {
+  background: 
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("{{ url_for('static', filename='image/9667842.jpg') }}") center/cover no-repeat;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  position: relative;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: slideDown 0.8s ease;
+}
+
+    header .logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #fff;
+      color: #4b0082;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
+    }
+
+    /* ==== Main Section ==== */
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      border-left: 6px solid #667eea;
+      padding-left: 12px;
+      margin: 40px 0 20px;
+      color: #333333;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== QnA Cards ==== */
+    .qna {
+      background: #f9f9f9;
+      margin: 15px 0;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .qna strong {
+      color: #00008b; /* Dark Blue */
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .qna p {
+      margin: 0;
+      line-height: 1.6;
+      color: #333333;
+    }
+
+    .qna:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(102,126,234,0.6);
+    }
+
+    /* ==== Buttons Section ==== */
+    .btn-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    button {
+      padding: 12px 28px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      color: #fff;
+      margin: 8px;
+      box-shadow: 0 4px 15px rgba(118,75,162,0.4);
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #764ba2, #667eea);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(118,75,162,0.6);
+    }
+
+    /* ==== Game Section ==== */
+    .game {
+      margin-top: 3rem;
+      padding: 30px;
+      background: #f9f9f9;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .game h2 {
+      color: #667eea;
+    }
+
+    #gameResult {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* ==== Footer ==== */
+    footer {
+      background: rgba(0,0,0,0.85);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      border-top: 2px solid #667eea;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== Animations ==== */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header> 
+    <div class="logo">☕Java Interview</div>
+    <nav> 
+      <a href="{{ url_for('home') }}">🏠 Home</a>
+<a href="{{ url_for('java2_page') }}">📌OOP</a>
+<a href="{{ url_for('java3_page') }}">📌 Exception Handling</a>
+<a href="{{ url_for('java4_page') }}">📌Multithreading</a>
+<a href="{{ url_for('java5_page') }}">📌Collections & Generics</a>
+<a href="{{ url_for('java6_page') }}">📌Java 8+ Features</a>
+
+      </nav>
+      </header>
+      
+
+
+<main>
+   <h2>📌 Core Java Basics</h2>
+
+  <div class="qna"><strong>Q1. What is Java?</strong><p>Java is a high-level, object-oriented, platform-independent programming language that runs on JVM.</p></div>
+  <div class="qna"><strong>Q2. What are Java’s features?</strong><p>Object-Oriented, Platform-Independent, Robust, Secure, Multithreaded, High Performance.</p></div>
+  <div class="qna"><strong>Q3. What is JVM, JRE, JDK?</strong><p>JVM runs Java bytecode. JRE = JVM + libraries. JDK = JRE + development tools.</p></div>
+  <div class="qna"><strong>Q4. What are Java’s data types?</strong><p>Primitive: byte, short, int, long, float, double, char, boolean. Non-primitive: String, Arrays, Classes.</p></div>
+  <div class="qna"><strong>Q5. Difference between JDK and JRE?</strong><p>JDK includes development tools; JRE only runs Java programs.</p></div>
+  <div class="qna"><strong>Q6. Difference between == and .equals()?</strong><p>== checks reference equality; .equals() checks content equality.</p></div>
+  <div class="qna"><strong>Q7. What is a class and object?</strong><p>Class is a blueprint; object is an instance of a class.</p></div>
+  <div class="qna"><strong>Q8. What is static keyword?</strong><p>Used for class-level variables/methods shared among all objects.</p></div>
+  <div class="qna"><strong>Q9. What is final keyword?</strong><p>Prevents inheritance, method overriding, or variable reassignment.</p></div>
+  <div class="qna"><strong>Q10. Difference between Stack and Heap memory?</strong><p>Stack: Local variables & method calls. Heap: Objects & garbage-collected memory.</p></div>
+  <div class="qna"><strong>Q11. Difference between JDK 7, 8, 11 features?</strong><p>Java 7: try-with-resources, diamond operator. Java 8: Lambda, Stream API. Java 11: Local-variable syntax for lambda, new String methods.</p></div>
+  <div class="qna"><strong>Q12. What is operator precedence in Java?</strong><p>Highest: () → * / % → + - → < > <= >= → == != → && → || → Lowest: =</p></div>
+  <div class="qna"><strong>Q13. What is type casting in Java?</strong><p>Implicit casting (widening) and explicit casting (narrowing).</p></div>
+  <div class="qna"><strong>Q14. Difference between == and .equals() in Strings?</strong><p>== compares references; .equals() compares content.</p></div>
+  <div class="qna"><strong>Q15. What is immutable object?</strong><p>Object whose state cannot change after creation (e.g., String, Integer).</p></div>
+  <div class="qna"><strong>Q16. Difference between String, StringBuilder, StringBuffer?</strong><p>String: Immutable. StringBuilder: Mutable, non-synchronized. StringBuffer: Mutable, synchronized.</p></div>
+  <div class="qna"><strong>Q17. What is wrapper class?</strong><p>Classes that convert primitives to objects (e.g., int → Integer).</p></div>
+  <div class="qna"><strong>Q18. Difference between primitive and reference types?</strong><p>Primitive stores value, reference stores memory address of object.</p></div>
+  <div class="qna"><strong>Q19. What is a package in Java?</strong><p>Group of related classes/interfaces to avoid naming conflicts.</p></div>
+  <div class="qna"><strong>Q20. Difference between import java.* and import java.util.*?</strong><p>java.* imports only java package classes, not subpackages; java.util.* imports all classes in java.util package.</p></div>
+
+</main>
+<!-- Add this right after </main> -->
+<div style="text-align: center; margin: 30px 0;">
+  <a href="{{ url_for('java2_page') }}">
+  <button>➡️ Next</button>
+</a>
+
+</div>
+
+
+<section class="game">
+  <h2>🎮 Python Fun Game: Guess the Number</h2>
+  <p>Try your luck! Guess a number between 1 and 10.</p>
+  <button onclick="playGame()">Play Game</button>
+  <p id="gameResult"></p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Interview Hub | Made with ❤️ for Learners</p>
+</footer>
+
+<script>
+  function playGame() {
+    let randomNum = Math.floor(Math.random() * 10) + 1;
+    let guess = prompt("🎲 Enter a number between 1 and 10:");
+    let result = document.getElementById("gameResult");
+    if (guess == randomNum) {
+      result.innerHTML = "🎉 Correct! Number was " + randomNum;
+    } else {
+      result.innerHTML = "❌ Wrong! Number was " + randomNum;
+    }
+  }
+</script>
+
+</body>
+</html>

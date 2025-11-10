@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>☕Java Interview Hub</title>
+  <style>
+    /* ==== Global Styles ==== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* ==== Header ==== */
+    header {
+  background: 
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("{{ url_for('static', filename='image/9667842.jpg') }}") center/cover no-repeat;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  position: relative;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: slideDown 0.8s ease;
+}
+
+    header .logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #fff;
+      color: #4b0082;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
+    }
+
+    /* ==== Main Section ==== */
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      border-left: 6px solid #667eea;
+      padding-left: 12px;
+      margin: 40px 0 20px;
+      color: #333333;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== QnA Cards ==== */
+    .qna {
+      background: #f9f9f9;
+      margin: 15px 0;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .qna strong {
+      color: #00008b; /* Dark Blue */
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .qna p {
+      margin: 0;
+      line-height: 1.6;
+      color: #333333;
+    }
+
+    .qna:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(102,126,234,0.6);
+    }
+
+    /* ==== Buttons Section ==== */
+    .btn-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    button {
+      padding: 12px 28px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      color: #fff;
+      margin: 8px;
+      box-shadow: 0 4px 15px rgba(118,75,162,0.4);
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #764ba2, #667eea);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(118,75,162,0.6);
+    }
+
+    /* ==== Game Section ==== */
+    .game {
+      margin-top: 3rem;
+      padding: 30px;
+      background: #f9f9f9;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .game h2 {
+      color: #667eea;
+    }
+
+    #gameResult {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* ==== Footer ==== */
+    footer {
+      background: rgba(0,0,0,0.85);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      border-top: 2px solid #667eea;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== Animations ==== */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header> 
+    <div class="logo">☕Java Interview</div>
+    <nav>
+      <a href="{{ url_for('home') }}">🏠 Home</a>
+<a href="{{ url_for('java_page') }}">📌Core Java</a>
+<a href="{{ url_for('java2_page') }}">📌OOP</a>
+<a href="{{ url_for('java3_page') }}">📌Exception Handling</a>
+<a href="{{ url_for('java4_page') }}">📌Multithreading</a>
+<a href="{{ url_for('java5_page') }}">📌Collections & Generics</a>
+
+    </nav>
+  </header>
+
+<main>
+     <h2>📌 Java 8+ Features</h2>
+
+  <div class="qna"><strong>Q71. What are Lambda expressions?</strong><p>Short form for functional interfaces: list.forEach(s -> System.out.println(s));</p></div>
+  <div class="qna"><strong>Q72. What are Functional Interfaces?</strong><p>Interface with single abstract method (SAM), e.g., Runnable, Callable.</p></div>
+  <div class="qna"><strong>Q73. What is Stream API?</strong><p>Functional-style operations on collections (filter, map, reduce).</p></div>
+  <div class="qna"><strong>Q74. Difference between Collection and Stream?</strong><p>Collection: stores data, eager operations. Stream: pipeline, lazy evaluation.</p></div>
+  <div class="qna"><strong>Q75. What is Optional class?</strong><p>Avoids NullPointerException: Optional<String> name = Optional.ofNullable(null);</p></div>
+  <div class="qna"><strong>Q76. Default and static methods in interface?</strong><p>Default: provides implementation. Static: called using interface name.</p></div>
+  <div class="qna"><strong>Q77. What are method references?</strong><p>Shortcut for lambda: System.out::println.</p></div>
+  <div class="qna"><strong>Q78. What is Date/Time API in Java 8?</strong><p>java.time package: LocalDate, LocalTime, LocalDateTime.</p></div>
+  <div class="qna"><strong>Q79. What is functional programming in Java?</strong><p>Using lambda, streams, immutability, and pure functions.</p></div>
+</main>
+<!-- Back & Next Buttons -->
+<div style="text-align: center; margin: 30px 0; display: flex; justify-content: center; gap: 20px;">
+    <a href="{{ url_for('java5_page') }}">
+      <button>⬅️ Back</button>
+  </a>
+  <a href="{{ url_for('java7_page') }}">
+  <button>➡️ Next</button>
+</a>
+</div>
+
+
+<section class="game">
+  <h2>🎮 Python Fun Game: Guess the Number</h2>
+  <p>Try your luck! Guess a number between 1 and 10.</p>
+  <button onclick="playGame()">Play Game</button>
+  <p id="gameResult"></p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Interview Hub | Made with ❤️ for Learners</p>
+</footer>
+
+<script>
+  function playGame() {
+    let randomNum = Math.floor(Math.random() * 10) + 1;
+    let guess = prompt("🎲 Enter a number between 1 and 10:");
+    let result = document.getElementById("gameResult");
+    if (guess == randomNum) {
+      result.innerHTML = "🎉 Correct! Number was " + randomNum;
+    } else {
+      result.innerHTML = "❌ Wrong! Number was " + randomNum;
+    }
+  }
+</script>
+
+</body>
+</html>

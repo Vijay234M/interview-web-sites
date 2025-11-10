@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🗄️ SQL Interview Hub</title>
+  <style>
+    /* ==== Global Styles ==== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* ==== Header ==== */
+    header {
+  background: 
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("{{ url_for('static', filename='image/9667842.jpg') }}") center/cover no-repeat;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  position: relative;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: slideDown 0.8s ease;
+}
+
+    header .logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #fff;
+      color: #4b0082;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
+    }
+
+    /* ==== Main Section ==== */
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      border-left: 6px solid #667eea;
+      padding-left: 12px;
+      margin: 40px 0 20px;
+      color: #333333;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== QnA Cards ==== */
+    .qna {
+      background: #f9f9f9;
+      margin: 15px 0;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .qna strong {
+      color: #00008b; /* Dark Blue */
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .qna p {
+      margin: 0;
+      line-height: 1.6;
+      color: #333333;
+    }
+
+    .qna:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(102,126,234,0.6);
+    }
+
+    /* ==== Buttons Section ==== */
+    .btn-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    button {
+      padding: 12px 28px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      color: #fff;
+      margin: 8px;
+      box-shadow: 0 4px 15px rgba(118,75,162,0.4);
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #764ba2, #667eea);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(118,75,162,0.6);
+    }
+
+    /* ==== Game Section ==== */
+    .game {
+      margin-top: 3rem;
+      padding: 30px;
+      background: #f9f9f9;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .game h2 {
+      color: #667eea;
+    }
+
+    #gameResult {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* ==== Footer ==== */
+    footer {
+      background: rgba(0,0,0,0.85);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      border-top: 2px solid #667eea;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== Animations ==== */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==== Header ==== -->
+  <header>
+    <div class="logo">🗄️ SQL Interview Hub</div>
+    <nav>
+     <a href="{{ url_for('home') }}">🏠 Home</a>
+
+      
+    </nav>
+  </header>
+
+
+  <main>
+    <h2>📌 SQL Interview Questions & Answers</h2>
+
+    <div class="qna"><strong>Q26. What is Self Join?</strong><p>Joining a table with itself.</p></div>
+    <div class="qna"><strong>Q27. What is Cross Join?</strong><p>Returns Cartesian product of two tables.</p></div>
+    <div class="qna"><strong>Q28. What is a Candidate Key?</strong><p>Attributes that uniquely identify rows.</p></div>
+    <div class="qna"><strong>Q29. Candidate Key vs Primary Key?</strong><p>Candidate → possible keys. Primary → chosen key.</p></div>
+    <div class="qna"><strong>Q30. What is a Surrogate Key?</strong><p>An artificial key like AUTO_INCREMENT ID.</p></div>
+    <div class="qna"><strong>Q31. Difference between CHAR and VARCHAR?</strong><p>CHAR = fixed length, VARCHAR = variable length.</p></div>
+    <div class="qna"><strong>Q32. What is a Transaction?</strong><p>A logical unit of work with multiple SQL operations.</p></div>
+    <div class="qna"><strong>Q33. Properties of Transactions (ACID)?</strong><p>Atomicity, Consistency, Isolation, Durability.</p></div>
+    <div class="qna"><strong>Q34. Difference between COMMIT and ROLLBACK?</strong><p>COMMIT saves permanently, ROLLBACK undoes changes.</p></div>
+    <div class="qna"><strong>Q35. What is SAVEPOINT?</strong><p>A checkpoint in a transaction to roll back to.</p></div>
+    <div class="qna"><strong>Q36. Difference between OLTP and OLAP?</strong><p>OLTP = transaction processing, OLAP = analytics/reporting.</p></div>
+    <div class="qna"><strong>Q37. What is a CTE?</strong><p>A temporary result set within a query.</p></div>
+    <div class="qna"><strong>Q38. Difference between CTE and Subquery?</strong><p>CTE is reusable & recursive; Subquery is inline.</p></div>
+    <div class="qna"><strong>Q39. What is a Cursor?</strong><p>Database object to retrieve rows one by one.</p></div>
+    <div class="qna"><strong>Q40. What is SQL Injection?</strong><p>A hacking technique by injecting malicious SQL.</p></div>
+    <div class="qna"><strong>Q41. How to prevent SQL Injection?</strong><p>Use prepared statements, stored procedures, input validation.</p></div>
+    <div class="qna"><strong>Q42. Difference between EXISTS and IN?</strong><p>EXISTS checks row existence, IN matches values.</p></div>
+    <div class="qna"><strong>Q43. Difference between DELETE and DROP?</strong><p>DELETE removes rows, DROP deletes the entire table.</p></div>
+    <div class="qna"><strong>Q44. What are Aggregate Functions?</strong><p>COUNT, SUM, AVG, MIN, MAX.</p></div>
+    <div class="qna"><strong>Q45. Difference between RANK(), DENSE_RANK(), ROW_NUMBER()?</strong><p>ROW_NUMBER = sequence, RANK skips ties, DENSE_RANK no skips.</p></div>
+    <div class="qna"><strong>Q46. What is a Window Function?</strong><p>Calculates values across a set of rows related to current row.</p></div>
+    <div class="qna"><strong>Q47. Difference between COALESCE() and ISNULL()?</strong><p>COALESCE → first non-NULL, ISNULL → replaces NULL with value.</p></div>
+    <div class="qna"><strong>Q48. Difference between DELETE CASCADE and SET NULL?</strong><p>CASCADE deletes child rows, SET NULL makes child values NULL.</p></div>
+    <div class="qna"><strong>Q49. What is Sharding?</strong><p>Splitting database into smaller parts for performance.</p></div>
+    <div class="qna"><strong>Q50. What is Partitioning?</strong><p>Breaking a table into smaller parts for management.</p></div>
+    <div class="qna"><strong>Q51. Difference between SQL and NoSQL?</strong><p>SQL = structured relational DBs, NoSQL = non-relational flexible schema.</p></div>
+  </main>
+
+  <!-- Navigation Buttons -->
+  <div class="btn-section">
+    <a href="{{ url_for('sql_page') }}">
+    <button>⬅️ Back</button>
+</a>
+
+<a href="{{ url_for('home') }}">
+    <button>🏠 Home</button>
+</a>
+
+  </div>
+
+  <!-- Game Section -->
+  <section class="game">
+    <h2>🎮 Fun Game: Guess the Number</h2>
+    <p>Try your luck! Guess a number between 1 and 10.</p>
+    <button onclick="playGame()">Play Game</button>
+    <p id="gameResult"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Interview Hub | Made with ❤️ for Learners</p>
+  </footer>
+
+  <script>
+    function playGame() {
+      let randomNum = Math.floor(Math.random() * 10) + 1;
+      let guess = prompt("🎲 Enter a number between 1 and 10:");
+      let result = document.getElementById("gameResult");
+      if (guess == randomNum) {
+        result.innerHTML = "🎉 Correct! Number was " + randomNum;
+        result.style.color = "#00aa55";
+      } else {
+        result.innerHTML = "❌ Wrong! Number was " + randomNum;
+        result.style.color = "#cc0000";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>☕Java Interview Hub</title>
+  <style>
+    /* ==== Global Styles ==== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    /* ==== Header ==== */
+    header {
+  background: 
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("{{ url_for('static', filename='image/9667842.jpg') }}") center/cover no-repeat;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  position: relative;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: slideDown 0.8s ease;
+}
+
+    header .logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #fff;
+      color: #4b0082;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
+    }
+
+    /* ==== Main Section ==== */
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      border-left: 6px solid #667eea;
+      padding-left: 12px;
+      margin: 40px 0 20px;
+      color: #333333;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== QnA Cards ==== */
+    .qna {
+      background: #f9f9f9;
+      margin: 15px 0;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .qna strong {
+      color: #00008b; /* Dark Blue */
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .qna p {
+      margin: 0;
+      line-height: 1.6;
+      color: #333333;
+    }
+
+    .qna:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(102,126,234,0.6);
+    }
+
+    /* ==== Buttons Section ==== */
+    .btn-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    button {
+      padding: 12px 28px;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      color: #fff;
+      margin: 8px;
+      box-shadow: 0 4px 15px rgba(118,75,162,0.4);
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #764ba2, #667eea);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(118,75,162,0.6);
+    }
+
+    /* ==== Game Section ==== */
+    .game {
+      margin-top: 3rem;
+      padding: 30px;
+      background: #f9f9f9;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .game h2 {
+      color: #667eea;
+    }
+
+    #gameResult {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* ==== Footer ==== */
+    footer {
+      background: rgba(0,0,0,0.85);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      border-top: 2px solid #667eea;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==== Animations ==== */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header> 
+    <div class="logo">☕Java Interview</div>
+    <nav>
+      <a href="{{ url_for('home') }}">🏠 Home</a>
+<a href="{{ url_for('java_page') }}">📌Core Java</a>
+<a href="{{ url_for('java2_page') }}">📌OOP</a>
+<a href="{{ url_for('java3_page') }}">📌Exception Handling</a>
+<a href="{{ url_for('java4_page') }}">📌Multithreading</a>
+<a href="{{ url_for('java5_page') }}">📌Collections & Generics</a>
+
+    </nav>
+  </header>
+
+<main>
+     <h2>📌 JVM & Miscellaneous</h2>
+
+  <div class="qna"><strong>Q80. JVM memory structure?</strong><p>Heap: objects, Stack: local variables, Method Area: class info, PC Register: instruction pointer, Native Method Stack: native code execution.</p></div>
+  <div class="qna"><strong>Q81. What is garbage collection?</strong><p>Automatic memory management; deletes objects no longer referenced.</p></div>
+  <div class="qna"><strong>Q82. Difference between shallow and deep copy?</strong><p>Shallow: copies references only. Deep: copies objects entirely.</p></div>
+  <div class="qna"><strong>Q83. Difference between transient, volatile, and static?</strong><p>Transient: not serialized. Volatile: visibility across threads. Static: class-level variable.</p></div>
+  <div class="qna"><strong>Q84. What is Java Reflection API?</strong><p>Inspect/modify classes, methods, fields at runtime.</p></div>
+  <div class="qna"><strong>Q85. Difference between JIT compiler and interpreter?</strong><p>JIT: compiles bytecode to native code for speed. Interpreter: executes bytecode line by line.</p></div>
+  <div class="qna"><strong>Q86. What is ClassLoader?</strong><p>Loads classes at runtime: Bootstrap, Extension, System ClassLoader.</p></div>
+  <div class="qna"><strong>Q87. Difference between final, finally, finalize()?</strong><p>final: constant or prevent override/inheritance. finally: block executed after try-catch. finalize(): called by GC before object destruction.</p></div>
+  <div class="qna"><strong>Q88. Difference between StringBuilder and StringBuffer?</strong><p>StringBuilder: non-synchronized, faster. StringBuffer: synchronized, thread-safe.</p></div>
+  <div class="qna"><strong>Q89. Difference between HashMap and ConcurrentHashMap?</strong><p>ConcurrentHashMap is thread-safe; HashMap is not.</p></div>
+  <div class="qna"><strong>Q90. Difference between fail-fast and fail-safe iterators?</strong><p>Fail-fast: throws exception on modification. Fail-safe: works on clone, no exception.</p></div>
+  <div class="qna"><strong>Q91. Difference between List and Queue?</strong><p>List: ordered collection. Queue: FIFO order.</p></div>
+  <div class="qna"><strong>Q92. Difference between Comparable and Comparator?</strong><p>Comparable: natural ordering. Comparator: custom ordering.</p></div>
+  <div class="qna"><strong>Q93. Difference between ArrayList and Vector?</strong><p>ArrayList: not synchronized. Vector: synchronized, thread-safe.</p></div>
+  <div class="qna"><strong>Q94. What is serialization?</strong><p>Converting object to byte stream for storage or transmission.</p></div>
+  <div class="qna"><strong>Q95. What is deserialization?</strong><p>Reconstructing object from byte stream</p></div>
+  <div class="qna"><strong>Q96. Difference between transient and static variables during serialization?</strong><p>Transient: not serialized. Static: belongs to class, not serialized.</p></div>
+  <div class="qna"><strong>Q97. What is Enum in Java?</strong><p>Special class representing a group of constants.</p></div>
+  <div class="qna"><strong>Q98. Difference between == and equals() for objects?</strong><p>== checks reference, equals() checks content.</p></div>
+  <div class="qna"><strong>Q99. What is Singleton pattern?</strong><p>Ensures only one instance of a class is created.</p></div>
+  <div class="qna"><strong>Q100. What is Adapter pattern?</strong><p>Converts interface of a class into another interface expected by clients.</p></div>
+</main>
+<!-- Back & Next Buttons -->
+<div style="text-align: center; margin: 30px 0; display: flex; justify-content: center; gap: 20px;">
+    <a href="{{ url_for('java6_page') }}">
+      <button>⬅️ Back</button>
+  </a>
+  <a href="{{ url_for('home') }}">
+  <button>🏠 Home</button>
+</a>
+</div>
+
+
+<section class="game">
+  <h2>🎮 Python Fun Game: Guess the Number</h2>
+  <p>Try your luck! Guess a number between 1 and 10.</p>
+  <button onclick="playGame()">Play Game</button>
+  <p id="gameResult"></p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Interview Hub | Made with ❤️ for Learners</p>
+</footer>
+
+<script>
+  function playGame() {
+    let randomNum = Math.floor(Math.random() * 10) + 1;
+    let guess = prompt("🎲 Enter a number between 1 and 10:");
+    let result = document.getElementById("gameResult");
+    if (guess == randomNum) {
+      result.innerHTML = "🎉 Correct! Number was " + randomNum;
+    } else {
+      result.innerHTML = "❌ Wrong! Number was " + randomNum;
+    }
+  }
+</script>
+
+</body>
+</html>
